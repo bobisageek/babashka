@@ -921,6 +921,13 @@ true")))
 (binding [r/*default-data-reader-fn* (fn [sym] (fn [val] [1 2 3]))]
 (r/read-string \"#dude []\"))"))))
 
+(deftest user-ns-load-test
+  (test-utils/with-config '{:paths ["test-resources/user-ns-load"]}
+    (testing "call a one-arg fn from implicit user ns using -x"
+      (is (= 'bar (bb nil "-x" "user/foo"))))
+    (testing "call a fn from implicit user ns that uses *input*"
+      (is (= :some-string (bb ":some-string" "(the-input)"))))))
+
 ;;;; Scratch
 
 (comment

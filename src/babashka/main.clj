@@ -988,6 +988,8 @@ Use bb run --help to show this help output.
             opts (addons/future opts)
             sci-ctx (sci/init opts)
             _ (ctx-store/reset-ctx! sci-ctx)
+            ; add contents of user.clj, if it exists on classpath, to pre-defined user ns
+            _ (sci/eval-string* sci-ctx "(require 'user :reload)")
             _ (when-let [pods (:pods @common/bb-edn)]
                 (when-let [pod-metadata (pods/load-pods-metadata
                                          pods {:download-only (download-only?)})]
